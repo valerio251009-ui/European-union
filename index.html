@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  SITO DIDATTICO: L'UNIONE EUROPEA IN TRE SGUARDI
+  Storia · Politica e Istituzioni · Economia e Mercato Unico
+  Destinatari: studenti delle scuole superiori
+  Tecnologie: solo HTML, CSS e JavaScript "puro" (nessun framework).
+  Funziona aprendo direttamente il file in locale e su GitHub Pages.
+  Nota: i font di Google Fonts richiedono internet; offline il browser
+  usa automaticamente font di riserva (Georgia / font di sistema).
+  =====================================================================
+-->
+<html lang="it">
+<head>
+  <!-- ===== BLOCCO HEAD: impostazioni generali della pagina ===== -->
+  <meta charset="UTF-8">
+  <!-- Rende il sito adatto agli smartphone (nessuno zoom necessario) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Europa in tre sguardi – L'Unione Europea tra storia, politica ed economia</title>
+  <meta name="description" content="Sito didattico per le scuole superiori: storia, istituzioni ed economia dell'Unione Europea spiegate in modo chiaro ed equilibrato.">
+
+  <!-- Favicon: una stella dorata su fondo blu, disegnata con un SVG inline (nessun file esterno) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B3D91'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23F2C94C'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+
+  <!-- Font da Google Fonts: Merriweather (titoli) e Source Sans 3 (testo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =================================================================
+       BLOCCO CSS 1 – VARIABILI E IMPOSTAZIONI DI BASE
+       Qui definiamo la palette (blu istituzionale, oro tenue, sfondi
+       chiari) come "variabili": se cambi un colore qui, cambia ovunque.
+       ================================================================= */
+    :root {
+      --blu: #0B3D91;          /* blu istituzionale */
+      --blu-scuro: #082A66;    /* blu per titoli e sfondi scuri */
+      --blu-chiaro: #E8EEF9;   /* azzurrino per riquadri */
+      --oro: #F2C94C;          /* giallo/oro per dettagli */
+      --oro-tenue: #FFF6D6;    /* sfondo oro molto chiaro */
+      --sfondo: #F7F9FC;       /* sfondo neutro della pagina */
+      --testo: #1B2333;        /* testo quasi nero: alto contrasto */
+      --testo-soft: #44506A;   /* testo secondario, comunque leggibile */
+      --bordo: #D5DCEB;        /* bordi leggeri */
+      --raggio: 14px;          /* angoli arrotondati */
+      --font-titoli: "Merriweather", Georgia, "Times New Roman", serif;
+      --font-testo: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;            /* scorrimento fluido verso le sezioni */
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-testo);
+      font-size: 1.0625rem;               /* 17px: oltre il minimo di 16px */
+      line-height: 1.7;                   /* interlinea generosa */
+      color: var(--testo);
+      background: var(--sfondo);
+    }
+
+    /* Gerarchia dei titoli: font a "grazie" (serif) per distinguerli dal testo */
+    h1, h2, h3, h4 {
+      font-family: var(--font-titoli);
+      color: var(--blu-scuro);
+      line-height: 1.3;
+      margin: 0 0 .6em;
+    }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem; }
+    p  { margin: 0 0 1em; }
+
+    a { color: var(--blu); text-underline-offset: 3px; }
+    a:hover { color: var(--blu-scuro); background: var(--oro-tenue); }
+
+    /* Evidenzia chiaramente l'elemento selezionato con la tastiera */
+    :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; box-shadow: 0 0 0 2px var(--blu-scuro); }
+
+    /* Nasconde gli elementi con l'attributo "hidden" (usato da JavaScript) */
+    [hidden] { display: none !important; }
+
+    /* Collegamento "Vai al contenuto" per chi usa la tastiera o lo screen reader */
+    .skip { position: absolute; left: -999px; top: 0; background: var(--oro); color: var(--testo); padding: .6rem 1rem; z-index: 100; font-weight: 700; }
+    .skip:focus { left: 0; }
+
+    /* =================================================================
+       BLOCCO CSS 2 – LAYOUT GENERALE (contenitore, sezioni, griglie)
+       ================================================================= */
+    .container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+    section.block { padding: clamp(3rem, 7vw, 5rem) 0; }
+    section[id] { scroll-margin-top: 6.5rem; }   /* evita che il menu fisso copra il titolo */
+    .alt  { background: #EAF0FA; }
+    .warm { background: var(--oro-tenue); }
+
+    .sec-head { max-width: 760px; margin-bottom: 2rem; }
+    .eyebrow {
+      display: inline-block; background: var(--oro); color: var(--testo);
+      font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: .1rem .8rem; border-radius: 999px; margin-bottom: .8rem; font-size: 1rem;
+    }
+    .lead { font-size: 1.15rem; color: var(--testo-soft); }
+
+    /* Griglie responsive: le colonne si adattano da sole alla larghezza dello schermo */
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+    .grid-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+    /* =================================================================
+       BLOCCO CSS 3 – INTESTAZIONE, MENU DI NAVIGAZIONE E HERO
+       ================================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;          /* il menu resta visibile mentre si scorre */
+      background: var(--blu); color: #fff;
+      border-bottom: 4px solid var(--oro);
+    }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; padding: .6rem 0; }
+    .brand { display: flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+    .brand:hover { background: transparent; color: #fff; }
+    .brand-star { font-size: 1.8rem; color: var(--oro); line-height: 1; }
+    .brand-title { display: block; font-family: var(--font-titoli); font-weight: 900; font-size: 1.2rem; line-height: 1.2; }
+    .brand-sub { display: block; font-size: 1rem; color: #DCE6FF; line-height: 1.3; }
+
+    .nav-list { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-list a { display: block; padding: .5rem .95rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; transition: background .2s, color .2s; }
+    .nav-list a:hover, .nav-list a:focus-visible { background: var(--oro); color: var(--testo); }
+
+    /* Sezione di apertura con l'anello di 12 stelle (simbolo europeo, disegnato solo con CSS) */
+    .hero { background: linear-gradient(160deg, var(--blu-scuro), var(--blu) 65%); color: #fff; padding: clamp(2.5rem, 8vw, 5rem) 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; }
+    .hero h1 { color: #fff; font-size: clamp(1.9rem, 5.5vw, 3.1rem); }
+    .hero .lead { color: #E6EEFF; max-width: 58ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+    .facts { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+    .facts li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .25rem .9rem; font-weight: 600; }
+
+    .ring { position: relative; width: 220px; height: 220px; margin-inline: auto; }
+    .ring span {
+      position: absolute; top: 50%; left: 50%; width: 1em; height: 1em; margin: -.5em 0 0 -.5em;
+      font-size: 2rem; line-height: 1; text-align: center; color: var(--oro); font-family: Arial, sans-serif;
+      /* ruota ogni stella di 30° lungo il cerchio, poi la raddrizza */
+      transform: rotate(calc(var(--i) * 30deg)) translateY(-88px) rotate(calc(var(--i) * -30deg));
+    }
+
+    /* Pulsanti: stile unico con effetto :hover */
+    .btn {
+      display: inline-block; font: inherit; font-weight: 700; padding: .75rem 1.3rem; min-height: 44px;
+      border-radius: 10px; border: 2px solid transparent; text-decoration: none; cursor: pointer;
+      transition: transform .2s, background .2s, color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+    .btn-oro { background: var(--oro); color: var(--testo); }
+    .btn-oro:hover { background: #FFD966; color: var(--testo); }
+    .btn-bordo { border-color: #fff; color: #fff; background: transparent; }
+    .btn-bordo:hover { background: #fff; color: var(--blu); }
+    .btn-blu { background: var(--blu); color: #fff; }
+    .btn-blu:hover { background: var(--blu-scuro); color: #fff; }
+    .btn-chiaro { background: #fff; color: var(--blu); border-color: var(--blu); }
+    .btn-chiaro:hover { background: var(--blu-chiaro); color: var(--blu-scuro); }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* =================================================================
+       BLOCCO CSS 4 – SCHEDE (CARD) E COMPONENTI RIUTILIZZABILI
+       ================================================================= */
+    .card {
+      background: #fff; border: 1px solid var(--bordo); border-radius: var(--raggio);
+      padding: 1.25rem 1.4rem; box-shadow: 0 2px 6px rgba(11,61,145,.07);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(11,61,145,.15); border-color: var(--blu); }
+    .card > :last-child { margin-bottom: 0; }
+    .card-note { border-left: 6px solid var(--oro); }
+    .card-icon { font-size: 2rem; line-height: 1; display: block; margin-bottom: .4rem; }
+
+    a.card-link { display: block; color: inherit; text-decoration: none; }
+    a.card-link:hover { background: #fff; }
+    a.card-link h3 { color: var(--blu); }
+
+    .tag { display: inline-block; background: var(--oro-tenue); border: 1px solid var(--oro); border-radius: 999px; padding: 0 .75rem; font-weight: 600; margin-bottom: .6rem; }
+    .meta { color: var(--testo-soft); font-weight: 600; }
+
+    /* Elenchi con stella al posto del punto */
+    .tick { list-style: none; margin: 0 0 1rem; padding: 0; }
+    .tick li { position: relative; padding-left: 1.6rem; margin-bottom: .45rem; }
+    .tick li::before { content: "★"; position: absolute; left: 0; color: #C99700; font-family: Arial, sans-serif; }
+
+    /* Pulsante "Approfondisci / Chiudi" delle schede apribili */
+    .toggle {
+      font: inherit; font-weight: 700; color: var(--blu); background: none; border: 0;
+      padding: .6rem .3rem; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .toggle:hover { background: var(--oro-tenue); color: var(--blu-scuro); }
+    .toggle::after { content: " ▾"; }
+    .toggle[aria-expanded="true"]::after { content: " ▴"; }
+    .more { margin-top: .5rem; padding: .9rem 1.1rem; background: var(--blu-chiaro); border-left: 5px solid var(--blu); border-radius: 8px; }
+    .more > :last-child { margin-bottom: 0; }
+
+    /* =================================================================
+       BLOCCO CSS 5 – SEZIONE STORIA: LINEA DEL TEMPO E GRAFICO A BARRE
+       ================================================================= */
+    .tl-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; border-left: 4px solid var(--oro); }
+    .tl-item { position: relative; margin-bottom: 1.4rem; }
+    .tl-item::before {                       /* il pallino sulla linea */
+      content: ""; position: absolute; left: calc(-1.75rem - 12px); top: .55rem;
+      width: 20px; height: 20px; border-radius: 50%; background: var(--blu); border: 4px solid var(--oro);
+    }
+    .year { display: inline-block; background: var(--oro); color: var(--testo); font-weight: 700; padding: 0 .8rem; border-radius: 999px; margin-bottom: .5rem; }
+
+    .bars { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+    .bars li { display: grid; grid-template-columns: 3.6rem 1fr; gap: .75rem; align-items: center; }
+    .bar-year { font-weight: 700; color: var(--blu-scuro); }
+    .bar { background: var(--blu-chiaro); border-radius: 8px; overflow: hidden; }
+    /* La larghezza della barra dipende dal numero di Stati (variabile --n, massimo 28) */
+    .fill { width: calc(var(--n) / 28 * 100%); min-width: 5.5rem; background: var(--blu); color: #fff; font-weight: 700; padding: .2rem .7rem; border-radius: 8px; white-space: nowrap; }
+
+    /* =================================================================
+       BLOCCO CSS 5B – CARTINA INTERATTIVA (mappa a caselle)
+       Ogni Paese è una casella colorata, disposta più o meno dove si trova
+       sulla carta geografica. Il colore cambia in base alla "vista" scelta
+       (anno di adesione, euro, Schengen) grazie agli attributi data-*.
+       ================================================================= */
+    .map-wrap { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-top: 1.25rem; }
+    .map-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .map-controls .btn { padding: .55rem 1rem; }
+    .map-controls .btn[aria-pressed="true"] { background: var(--blu); color: #fff; }
+
+    .map-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; max-width: 560px; }
+    .tile {
+      aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font: inherit; font-weight: 700; line-height: 1.1; padding: 2px; text-align: center;
+      border: 2px solid transparent; border-radius: 8px; cursor: pointer; color: var(--testo); background: #fff;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .tile:hover { transform: scale(1.08); box-shadow: 0 6px 14px rgba(8,42,102,.3); position: relative; z-index: 2; }
+    .tile[aria-pressed="true"] { outline: 3px solid var(--blu-scuro); outline-offset: 1px; box-shadow: 0 0 0 5px var(--oro); position: relative; z-index: 3; }
+    .tile .nm { display: none; font-size: .8rem; font-weight: 600; margin-top: 2px; }
+    .tile[data-onda="fuori"] { border: 2px dashed #8A97B3; }
+
+    /* Vista 1: colori per ondata di adesione */
+    .map-grid[data-vista="adesione"] .tile[data-onda="1957"] { background: #082A66; color: #fff; }
+    .map-grid[data-vista="adesione"] .tile[data-onda="1973"] { background: #2F66C2; color: #fff; }
+    .map-grid[data-vista="adesione"] .tile[data-onda="1995"] { background: #9DBBEE; }
+    .map-grid[data-vista="adesione"] .tile[data-onda="2004"] { background: var(--oro); }
+    .map-grid[data-vista="adesione"] .tile[data-onda="2007"] { background: #E08A2E; }
+    /* Vista 2: chi usa l'euro */
+    .map-grid[data-vista="euro"] .tile[data-euro="si"] { background: var(--blu); color: #fff; }
+    .map-grid[data-vista="euro"] .tile[data-euro="no"] { background: #fff; border: 2px dashed var(--blu); }
+    /* Vista 3: chi applica Schengen */
+    .map-grid[data-vista="schengen"] .tile[data-schengen="si"] { background: var(--oro); }
+    .map-grid[data-vista="schengen"] .tile[data-schengen="no"] { background: #fff; border: 2px dashed var(--blu); }
+    /* Paesi non UE: sempre grigi, in tutte le viste */
+    .map-grid .tile[data-onda="fuori"] { background: #E4E8F0; color: var(--testo-soft); }
+
+    .legend { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 1rem 0 0; padding: 0; }
+    .legend li { display: flex; align-items: center; gap: .4rem; }
+    .legend i { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 4px; border: 2px solid transparent; flex: none; }
+
+    .map-select { margin-top: 1rem; }
+    .map-select select { font: inherit; padding: .55rem .8rem; min-height: 44px; border: 2px solid var(--blu); border-radius: 10px; background: #fff; color: var(--testo); max-width: 100%; }
+
+    .map-panel { scroll-margin-top: 6.5rem; }
+    .map-panel:hover { transform: none; }
+    .map-dl { display: grid; gap: .6rem; margin: 1rem 0; }
+    .map-dl div { background: var(--blu-chiaro); border-radius: 8px; padding: .5rem .8rem; }
+    .map-dl dt { font-weight: 700; color: var(--blu-scuro); }
+    .map-dl dd { margin: 0; }
+    .map-back { display: inline-block; margin-top: .5rem; }
+
+    @media (min-width: 720px) { .tile .nm { display: block; } }
+    @media (min-width: 900px) {
+      .map-wrap { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: start; }
+      .map-panel { position: sticky; top: 6.5rem; }
+      .map-back { display: none; }
+    }
+
+    /* =================================================================
+       BLOCCO CSS 6 – SEZIONE POLITICA: PASSAGGI GUIDATI E SCHEDE LEGGE
+       ================================================================= */
+    .stepper { background: #fff; border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 1.5rem; }
+    .step-count { font-weight: 700; color: var(--blu); }
+    .progress { height: 10px; background: var(--blu-chiaro); border-radius: 999px; overflow: hidden; margin: .5rem 0 1.2rem; }
+    .progress span { display: block; height: 100%; width: 25%; background: var(--oro); transition: width .3s; }
+    .step-actions { display: flex; gap: .75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .step h4 { color: var(--blu); }
+
+    /* =================================================================
+       BLOCCO CSS 7 – SEZIONE ECONOMIA: SCHEDE A LINGUETTE (TAB)
+       ================================================================= */
+    .tablist { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
+    .tab {
+      font: inherit; font-weight: 700; padding: .65rem 1.1rem; min-height: 44px; border-radius: 10px;
+      border: 2px solid var(--blu); background: #fff; color: var(--blu); cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .tab:hover { background: var(--blu-chiaro); transform: translateY(-2px); }
+    .tab[aria-selected="true"] { background: var(--blu); color: #fff; }
+    .tabpanel { background: #fff; border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 1.25rem 1.4rem; margin-top: .9rem; }
+    .tabpanel > :last-child { margin-bottom: 0; }
+
+    .chips { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 1rem; }
+    .chip { background: #fff; border: 1px solid var(--bordo); border-top: 5px solid var(--oro); border-radius: 10px; padding: .8rem 1rem; transition: transform .2s, box-shadow .2s; }
+    .chip:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(11,61,145,.14); }
+    .chip strong { display: block; color: var(--blu-scuro); }
+
+    /* =================================================================
+       BLOCCO CSS 8 – PIÈ DI PAGINA
+       ================================================================= */
+    .site-footer { background: var(--blu-scuro); color: #EAF0FF; padding: 3rem 0 2rem; border-top: 4px solid var(--oro); }
+    .site-footer h2 { color: #fff; font-size: 1.5rem; }
+    .site-footer h3 { color: var(--oro); font-size: 1.1rem; }
+    .site-footer a { color: var(--oro); }
+    .site-footer a:hover { color: #fff; background: rgba(255,255,255,.12); }
+    .site-footer ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+    .site-footer .small { color: #C9D6F2; border-top: 1px solid rgba(255,255,255,.25); padding-top: 1rem; margin-top: 1.5rem; }
+
+    /* =================================================================
+       BLOCCO CSS 9 – ADATTAMENTO A SMARTPHONE E ACCESSIBILITÀ
+       ================================================================= */
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .ring { width: 190px; height: 190px; }
+      .ring span { font-size: 1.7rem; transform: rotate(calc(var(--i) * 30deg)) translateY(-74px) rotate(calc(var(--i) * -30deg)); }
+      .brand-sub { display: none; }                 /* su telefono il sottotitolo è già nella sezione di apertura */
+      .nav-list a { padding: .5rem .7rem; }
+      section[id] { scroll-margin-top: 5.5rem; }
+      .bars li { grid-template-columns: 3rem 1fr; gap: .5rem; }
+    }
+
+    /* Chi preferisce meno animazioni le riceve disattivate */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+
+  <!-- Se JavaScript è disattivato, mostra comunque tutti i contenuti nascosti -->
+  <noscript>
+    <style>
+      [hidden] { display: block !important; }
+      .toggle, .tablist, .step-actions, .tl-tools, .progress, .step-count { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body id="top">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <!-- =================================================================
+       BLOCCO HTML 1 – INTESTAZIONE (HEADER) E MENU DI NAVIGAZIONE
+       Titolo del sito, sottotitolo e link interni alle sezioni.
+       Il menu resta "attaccato" in alto mentre si scorre la pagina.
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Europa in tre sguardi – torna all'inizio">
+        <span class="brand-star" aria-hidden="true">★</span>
+        <span>
+          <span class="brand-title">Europa in tre sguardi</span>
+          <span class="brand-sub">L'Unione Europea tra storia, politica ed economia</span>
+        </span>
+      </a>
+      <nav aria-label="Menu principale">
+        <ul class="nav-list">
+          <li><a href="#storia">Storia</a></li>
+          <li><a href="#politica">Politica</a></li>
+          <li><a href="#economia">Economia</a></li>
+          <li><a href="#fonti">Fonti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- =================================================================
+         BLOCCO HTML 2 – SEZIONE DI APERTURA (HERO) E PERCORSO A TRE TAPPE
+         Presenta il sito e offre tre scorciatoie verso le sezioni.
+         ================================================================= -->
+    <section class="hero" aria-labelledby="titolo-sito">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="titolo-sito">Capire l'Unione Europea</h1>
+          <p class="lead">Un percorso pensato per le scuole superiori: com'è nata (<strong>storia</strong>), come prende le decisioni (<strong>politica e istituzioni</strong>) e come funziona (<strong>economia e Mercato unico</strong>).</p>
+          <div class="hero-actions">
+            <a class="btn btn-oro" href="#storia">Inizia dalla storia</a>
+            <a class="btn btn-bordo" href="#politica">Vai alle istituzioni</a>
+          </div>
+          <ul class="facts" aria-label="L'UE in numeri">
+            <li>27 Stati membri</li>
+            <li>24 lingue ufficiali</li>
+            <li>21 Paesi con l'euro</li>
+          </ul>
+        </div>
+        <!-- Anello di 12 stelle: ogni stella usa la variabile --i per sapere di quanto ruotare -->
+        <div class="ring" aria-hidden="true">
+          <span style="--i:0">★</span><span style="--i:1">★</span><span style="--i:2">★</span>
+          <span style="--i:3">★</span><span style="--i:4">★</span><span style="--i:5">★</span>
+          <span style="--i:6">★</span><span style="--i:7">★</span><span style="--i:8">★</span>
+          <span style="--i:9">★</span><span style="--i:10">★</span><span style="--i:11">★</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="tre-sguardi" style="padding-bottom:0">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="tre-sguardi">Tre sguardi sulla stessa Europa</h2>
+          <p class="lead">Per capire un'istituzione complessa conviene osservarla da più lati. Scegli da dove partire.</p>
+        </div>
+        <div class="grid">
+          <a class="card card-link" href="#storia">
+            <span class="card-icon" aria-hidden="true">📜</span>
+            <h3>1. Storia</h3>
+            <p>Dal progetto di pace del dopoguerra ai Trattati di Roma, da Maastricht agli allargamenti fino a oggi.</p>
+          </a>
+          <a class="card card-link" href="#politica">
+            <span class="card-icon" aria-hidden="true">🏛️</span>
+            <h3>2. Politica e istituzioni</h3>
+            <p>Chi propone le leggi, chi le approva, chi controlla che siano rispettate: le cinque istituzioni principali.</p>
+          </a>
+          <a class="card card-link" href="#economia">
+            <span class="card-icon" aria-hidden="true">💶</span>
+            <h3>3. Economia e Mercato unico</h3>
+            <p>Le quattro libertà di circolazione, l'euro e il ruolo della Banca centrale europea.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BLOCCO HTML 3 – SEZIONE 1: STORIA
+         Linea del tempo cliccabile: ogni tappa ha un pulsante
+         "Approfondisci" che apre o chiude i dettagli (gestito da JavaScript).
+         ================================================================= -->
+    <section id="storia" class="block" aria-labelledby="titolo-storia">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Sezione 1</span>
+          <h2 id="titolo-storia">Storia: dalla guerra alla cooperazione</h2>
+          <p class="lead">L'integrazione europea nasce dopo due guerre mondiali con un'idea semplice: legare le economie dei Paesi per rendere nuovi conflitti meno probabili. Poi si allarga, per tappe, ad altri settori e ad altri Paesi.</p>
+        </div>
+
+        <div class="tl-tools">
+          <button class="btn btn-chiaro" id="apriTutto" type="button">Apri tutte le tappe</button>
+          <button class="btn btn-chiaro" id="chiudiTutto" type="button">Chiudi tutte</button>
+        </div>
+
+        <ol class="timeline" id="timeline">
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1941</span>
+              <h3>Il Manifesto di Ventotene</h3>
+              <p>Durante la Seconda guerra mondiale, due oppositori del fascismo confinati sull'isola di Ventotene immaginano un'Europa federale e in pace.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-1">Approfondisci</button>
+              <div class="more" id="tl-1" hidden>
+                <p>Altiero Spinelli ed Ernesto Rossi scrivono il testo nel 1941; circola in modo clandestino e viene pubblicato nel 1944. L'idea di fondo: gli Stati europei, da soli, rischiano di tornare a farsi la guerra, quindi serve un'unione che condivida alcune decisioni.</p>
+                <p>Il Manifesto è un riferimento ideale per il movimento europeista, ma non è un trattato: non ha valore giuridico.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1950</span>
+              <h3>La Dichiarazione Schuman</h3>
+              <p>Il 9 maggio il ministro degli Esteri francese propone di mettere in comune la produzione di carbone e acciaio, le materie prime della guerra.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-2">Approfondisci</button>
+              <div class="more" id="tl-2" hidden>
+                <p>L'obiettivo dichiarato è rendere una nuova guerra tra Francia e Germania non soltanto impensabile, ma anche materialmente impossibile. Il progetto è aperto anche ad altri Paesi europei.</p>
+                <p>Il 9 maggio è oggi celebrato come <strong>Festa dell'Europa</strong>.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1951</span>
+              <h3>La CECA: il primo passo concreto</h3>
+              <p>Il Trattato di Parigi crea la Comunità europea del carbone e dell'acciaio tra sei Paesi.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-3">Approfondisci</button>
+              <div class="more" id="tl-3" hidden>
+                <p>I Paesi fondatori sono Belgio, Francia, Germania (Ovest), Italia, Lussemburgo e Paesi Bassi. Un'autorità comune, la <em>Alta Autorità</em>, gestisce insieme le due risorse: è un esempio di organo <strong>sovranazionale</strong>, cioè che decide al di sopra dei singoli Stati in quei settori.</p>
+                <p>Il trattato entra in vigore nel 1952. L'integrazione parte dall'economia per costruire fiducia reciproca.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1957</span>
+              <h3>I Trattati di Roma</h3>
+              <p>Il 25 marzo i Sei firmano i trattati che istituiscono la CEE (Comunità economica europea) e l'Euratom.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-4">Approfondisci</button>
+              <div class="more" id="tl-4" hidden>
+                <p>La CEE punta a un <strong>mercato comune</strong>: eliminare i dazi tra gli Stati membri, stabilire tariffe comuni verso l'esterno (unione doganale) e permettere la libera circolazione di persone, merci, servizi e capitali. L'Euratom coordina l'uso pacifico dell'energia nucleare.</p>
+                <p>I trattati entrano in vigore il 1° gennaio 1958.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1973–1995</span>
+              <h3>Dai Sei ai Quindici</h3>
+              <p>La Comunità accoglie nuovi membri e rafforza la partecipazione democratica dei cittadini.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-5">Approfondisci</button>
+              <div class="more" id="tl-5" hidden>
+                <ul class="tick">
+                  <li><strong>1973:</strong> Danimarca, Irlanda e Regno Unito.</li>
+                  <li><strong>1979:</strong> i cittadini eleggono per la prima volta il Parlamento europeo a suffragio universale diretto.</li>
+                  <li><strong>1981:</strong> Grecia.</li>
+                  <li><strong>1986:</strong> Spagna e Portogallo.</li>
+                  <li><strong>1995:</strong> Austria, Finlandia e Svezia.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1986–1993</span>
+              <h3>Atto unico europeo e Mercato unico</h3>
+              <p>Si fissa l'obiettivo di un mercato senza frontiere interne. Dal 1° gennaio 1993 il Mercato unico diventa realtà.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-6">Approfondisci</button>
+              <div class="more" id="tl-6" hidden>
+                <p>L'Atto unico (firmato nel 1986, in vigore dal 1987) rende più semplice approvare le norme necessarie a completare il mercato interno.</p>
+                <p>Nel frattempo, con l'Accordo di Schengen (1985), alcuni Stati iniziano ad abolire i controlli alle frontiere interne; l'applicazione parte nel 1995. Nel 1987 nasce anche il programma di scambi universitari <strong>Erasmus</strong>.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1992</span>
+              <h3>Il Trattato di Maastricht</h3>
+              <p>Nasce formalmente l'Unione europea: più competenze, cittadinanza europea e un percorso verso la moneta unica.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-7">Approfondisci</button>
+              <div class="more" id="tl-7" hidden>
+                <p>Firmato il 7 febbraio 1992, entra in vigore il 1° novembre 1993. Introduce la <strong>cittadinanza dell'Unione</strong> e stabilisce i <strong>criteri di convergenza</strong> (inflazione, deficit, debito, cambio, tassi d'interesse) che un Paese deve rispettare per adottare l'euro.</p>
+                <p>Estende inoltre la cooperazione alla politica estera e alla giustizia e agli affari interni.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">1999–2002</span>
+              <h3>Nasce l'euro</h3>
+              <p>L'euro debutta come moneta per i pagamenti elettronici nel 1999 e come banconote e monete nel 2002.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-8">Approfondisci</button>
+              <div class="more" id="tl-8" hidden>
+                <p>Nel 1999 undici Paesi adottano l'euro per i pagamenti non in contanti e la Banca centrale europea (BCE) gestisce la politica monetaria comune. Il 1° gennaio 2002 banconote e monete entrano in circolazione in dodici Paesi, tra cui l'Italia, e la lira esce di scena.</p>
+                <p>Oggi l'euro è la moneta di 21 Stati membri.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">2004–2013</span>
+              <h3>I grandi allargamenti</h3>
+              <p>Dopo la fine della Guerra fredda, l'UE accoglie molti Paesi dell'Europa centrale e orientale.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-9">Approfondisci</button>
+              <div class="more" id="tl-9" hidden>
+                <p>Nel 2004 entrano dieci Paesi: Cipro, Estonia, Lettonia, Lituania, Malta, Polonia, Repubblica Ceca, Slovacchia, Slovenia e Ungheria. Nel 2007 si aggiungono Bulgaria e Romania; nel 2013 la Croazia.</p>
+                <p>Per aderire ogni Paese deve rispettare i <strong>criteri di Copenaghen</strong>: istituzioni democratiche e Stato di diritto, economia di mercato funzionante, capacità di applicare le norme dell'UE.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">2009</span>
+              <h3>Il Trattato di Lisbona</h3>
+              <p>Entra in vigore il 1° dicembre 2009 e riorganizza il funzionamento dell'UE.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-10">Approfondisci</button>
+              <div class="more" id="tl-10" hidden>
+                <p>Rafforza i poteri del Parlamento europeo, rende giuridicamente vincolante la Carta dei diritti fondamentali, crea la figura stabile di Presidente del Consiglio europeo e introduce l'iniziativa dei cittadini europei.</p>
+                <p>Prevede anche, per la prima volta, una procedura con cui uno Stato membro può decidere di lasciare l'Unione (articolo 50).</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">2016–2020</span>
+              <h3>La Brexit</h3>
+              <p>Il Regno Unito decide con un referendum di lasciare l'UE: è la prima volta che uno Stato membro esce.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-11">Approfondisci</button>
+              <div class="more" id="tl-11" hidden>
+                <p>Il referendum si tiene il 23 giugno 2016; l'uscita avviene il 31 gennaio 2020 e i rapporti futuri sono regolati da un accordo di commercio e cooperazione. L'UE torna a 27 Stati membri.</p>
+                <p>Le conseguenze per le due parti sono valutate in modo diverso da economisti, partiti e cittadini: è un buon tema su cui confrontare più fonti.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item">
+            <div class="card">
+              <span class="year">2020 → oggi</span>
+              <h3>Crisi e nuove sfide</h3>
+              <p>Pandemia, guerra in Ucraina, transizione ecologica e digitale: l'UE affronta nuove prove e discute il proprio futuro.</p>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="tl-12">Approfondisci</button>
+              <div class="more" id="tl-12" hidden>
+                <p>Dopo la pandemia da COVID-19 l'UE vara <strong>NextGenerationEU</strong>, un grande piano di ripresa finanziato anche con debito comune. Dal 2022, dopo l'invasione russa dell'Ucraina, Ucraina e Moldova ottengono lo status di Paesi candidati e il tema dell'allargamento torna centrale.</p>
+                <p>Nel 2023 la Croazia adotta l'euro ed entra nello spazio Schengen; il 1° gennaio 2026 anche la Bulgaria adotta l'euro, portando a 21 i Paesi della zona euro.</p>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+
+        <!-- Grafico a barre: quanti Stati membri nel tempo (le barre sono fatte solo con CSS) -->
+        <div class="card card-note" style="margin-top:2.5rem">
+          <h3>Quanti Stati nel tempo?</h3>
+          <p>Il numero degli Stati membri è cresciuto a ondate. Nel 2020, con l'uscita del Regno Unito, è diminuito per la prima volta.</p>
+          <ul class="bars" aria-label="Numero di Stati membri negli anni">
+            <li><span class="bar-year">1957</span><div class="bar"><div class="fill" style="--n:6">6 Stati</div></div></li>
+            <li><span class="bar-year">1973</span><div class="bar"><div class="fill" style="--n:9">9 Stati</div></div></li>
+            <li><span class="bar-year">1981</span><div class="bar"><div class="fill" style="--n:10">10 Stati</div></div></li>
+            <li><span class="bar-year">1986</span><div class="bar"><div class="fill" style="--n:12">12 Stati</div></div></li>
+            <li><span class="bar-year">1995</span><div class="bar"><div class="fill" style="--n:15">15 Stati</div></div></li>
+            <li><span class="bar-year">2004</span><div class="bar"><div class="fill" style="--n:25">25 Stati</div></div></li>
+            <li><span class="bar-year">2007</span><div class="bar"><div class="fill" style="--n:27">27 Stati</div></div></li>
+            <li><span class="bar-year">2013</span><div class="bar"><div class="fill" style="--n:28">28 Stati</div></div></li>
+            <li><span class="bar-year">2020</span><div class="bar"><div class="fill" style="--n:27">27 Stati</div></div></li>
+          </ul>
+        </div>
+
+        <!-- =============================================================
+             BLOCCO HTML 3B – CARTINA INTERATTIVA DEI PAESI
+             Le caselle dei Paesi vengono create da JavaScript (vedi blocco JS 4).
+             Cliccando su un Paese compare la scheda con anno di adesione,
+             capitale, euro, Schengen e una curiosità.
+             ============================================================= -->
+        <div class="card card-note" id="cartina" style="margin-top:2.5rem">
+          <h3>Esplora la cartina: scegli un Paese</h3>
+          <p>Tocca o clicca una casella per scoprire quando quel Paese è entrato nell'UE e altre informazioni utili. Con i pulsanti puoi cambiare ciò che la cartina mostra con i colori.</p>
+
+          <div class="map-controls" role="group" aria-label="Cosa mostrare sulla cartina">
+            <button class="btn btn-chiaro" type="button" data-vista="adesione" aria-pressed="true">Anno di adesione</button>
+            <button class="btn btn-chiaro" type="button" data-vista="euro" aria-pressed="false">Euro</button>
+            <button class="btn btn-chiaro" type="button" data-vista="schengen" aria-pressed="false">Schengen</button>
+          </div>
+
+          <div class="map-wrap">
+            <div>
+              <div class="map-grid" id="mapGrid" data-vista="adesione" role="group" aria-label="Cartina schematica dell'Europa">
+                <noscript><p>Per usare la cartina interattiva attiva JavaScript nel browser.</p></noscript>
+              </div>
+
+              <!-- Legende: ne viene mostrata una sola, quella della vista scelta -->
+              <ul class="legend" data-legenda="adesione">
+                <li><i style="background:#082A66"></i>1957: fondatori</li>
+                <li><i style="background:#2F66C2"></i>1973–1986</li>
+                <li><i style="background:#9DBBEE"></i>1995</li>
+                <li><i style="background:var(--oro)"></i>2004</li>
+                <li><i style="background:#E08A2E"></i>2007–2013</li>
+                <li><i style="background:#E4E8F0;border-color:#8A97B3;border-style:dashed"></i>Non UE</li>
+              </ul>
+              <ul class="legend" data-legenda="euro" hidden>
+                <li><i style="background:var(--blu)"></i>Usa l'euro</li>
+                <li><i style="background:#fff;border-color:var(--blu);border-style:dashed"></i>Non usa l'euro</li>
+                <li><i style="background:#E4E8F0;border-color:#8A97B3;border-style:dashed"></i>Non UE</li>
+              </ul>
+              <ul class="legend" data-legenda="schengen" hidden>
+                <li><i style="background:var(--oro)"></i>Applica Schengen</li>
+                <li><i style="background:#fff;border-color:var(--blu);border-style:dashed"></i>Non lo applica (ancora)</li>
+                <li><i style="background:#E4E8F0;border-color:#8A97B3;border-style:dashed"></i>Non UE</li>
+              </ul>
+
+              <div class="map-select">
+                <label for="mapSelect"><strong>Oppure scegli dall'elenco:</strong></label><br>
+                <select id="mapSelect"><option value="">– Seleziona un Paese –</option></select>
+              </div>
+              <p class="meta" style="margin-top:1rem">Cartina schematica: le caselle sono disposte in modo approssimativo secondo la posizione geografica e non rispettano forma e dimensioni reali dei Paesi.</p>
+            </div>
+
+            <!-- Scheda informativa del Paese selezionato -->
+            <div class="card map-panel" id="mapPanel" tabindex="-1" aria-live="polite">
+              <p id="mapVuoto"><strong>Nessun Paese selezionato.</strong> Scegli una casella sulla cartina per vedere la scheda.</p>
+              <div id="mapScheda" hidden>
+                <h4 id="mpNome"></h4>
+                <span class="tag" id="mpStato"></span>
+                <dl class="map-dl">
+                  <div><dt>Entrata nell'UE</dt><dd id="mpAdesione"></dd></div>
+                  <div><dt>Capitale</dt><dd id="mpCapitale"></dd></div>
+                  <div><dt>Moneta</dt><dd id="mpEuro"></dd></div>
+                  <div><dt>Spazio Schengen</dt><dd id="mpSchengen"></dd></div>
+                </dl>
+                <p id="mpCuriosita"></p>
+                <a class="map-back" href="#cartina">↑ Torna alla cartina</a>
+              </div>
+            </div>
+          </div>
+          <p class="meta" style="margin-top:1rem">Alcuni dati (euro, Schengen) possono cambiare nel tempo: verifica gli aggiornamenti sulle fonti ufficiali indicate nel piè di pagina.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BLOCCO HTML 4 – SEZIONE 2: POLITICA E ISTITUZIONI
+         Principi di base, cinque schede apribili (una per istituzione),
+         e una procedura guidata a passi: "Come nasce una legge europea".
+         ================================================================= -->
+    <section id="politica" class="block alt" aria-labelledby="titolo-politica">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Sezione 2</span>
+          <h2 id="titolo-politica">Politica e istituzioni: come decide l'UE</h2>
+          <p class="lead">L'UE non è uno Stato e non è una semplice alleanza: gli Stati membri decidono insieme in alcuni settori, stabiliti dai Trattati, attraverso istituzioni comuni.</p>
+        </div>
+
+        <h3>Le regole del gioco</h3>
+        <div class="grid">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">📘</span>
+            <h4>Attribuzione</h4>
+            <p>L'UE può agire solo nei settori che gli Stati le hanno affidato con i Trattati.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🎯</span>
+            <h4>Sussidiarietà</h4>
+            <p>Nei settori condivisi si decide a livello europeo solo se è più efficace che farlo a livello nazionale, regionale o locale.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">⚖️</span>
+            <h4>Proporzionalità</h4>
+            <p>Le misure europee non devono andare oltre quanto serve per raggiungere l'obiettivo.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Le cinque istituzioni principali</h3>
+        <p>Ogni scheda riassume chi è e cosa fa. Premi «Una curiosità» per saperne di più.</p>
+
+        <div class="grid grid-wide">
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🗳️</span>
+            <h4>Parlamento europeo</h4>
+            <span class="tag">Rappresenta i cittadini</span>
+            <p>È l'unica istituzione UE eletta direttamente dai cittadini, ogni cinque anni.</p>
+            <ul class="tick">
+              <li>Approva le leggi europee insieme al Consiglio.</li>
+              <li>Approva il bilancio annuale dell'UE con il Consiglio.</li>
+              <li>Controlla la Commissione: ne approva la composizione e può sfiduciarla.</li>
+            </ul>
+            <p class="meta">720 deputati · Strasburgo e Bruxelles</p>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="ist-1" data-label="Una curiosità">Una curiosità</button>
+            <div class="more" id="ist-1" hidden>
+              <p>Gli eurodeputati si organizzano in gruppi politici per affinità di idee, non per nazionalità. In alcuni Paesi si può votare alle europee già a 16 o 17 anni.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">📋</span>
+            <h4>Commissione europea</h4>
+            <span class="tag">Rappresenta l'interesse generale dell'UE</span>
+            <p>È l'organo esecutivo: propone le nuove leggi e controlla che vengano applicate.</p>
+            <ul class="tick">
+              <li>Ha il diritto di iniziativa: scrive le proposte di legge.</li>
+              <li>Gestisce le politiche e i fondi europei.</li>
+              <li>È «custode dei Trattati»: può avviare procedure di infrazione contro gli Stati inadempienti.</li>
+            </ul>
+            <p class="meta">27 commissari (uno per Stato) · Bruxelles · mandato di 5 anni</p>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="ist-2" data-label="Una curiosità">Una curiosità</button>
+            <div class="more" id="ist-2" hidden>
+              <p>I commissari lavorano per l'interesse dell'Unione, non per il governo del proprio Paese. Il Parlamento approva il collegio dei commissari prima dell'inizio del mandato.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🤝</span>
+            <h4>Consiglio dell'Unione europea</h4>
+            <span class="tag">Rappresenta i governi degli Stati</span>
+            <p>Riunisce i ministri nazionali competenti per materia: cambia composizione a seconda dell'argomento.</p>
+            <ul class="tick">
+              <li>Adotta le leggi europee insieme al Parlamento.</li>
+              <li>Coordina le politiche economiche degli Stati.</li>
+              <li>Decide a maggioranza qualificata o all'unanimità, secondo la materia.</li>
+            </ul>
+            <p class="meta">Un ministro per Stato · Bruxelles · presidenza a rotazione ogni 6 mesi</p>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="ist-3" data-label="Una curiosità">Una curiosità</button>
+            <div class="more" id="ist-3" hidden>
+              <p><strong>Maggioranza qualificata:</strong> servono almeno 15 Stati che rappresentino almeno il 65% della popolazione dell'UE. Per alcune materie delicate (ad esempio fisco e politica estera) serve invece l'unanimità.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🧭</span>
+            <h4>Consiglio europeo</h4>
+            <span class="tag">Indica la direzione politica</span>
+            <p>È il vertice dei capi di Stato o di governo: stabilisce le priorità e gli orientamenti generali dell'UE.</p>
+            <ul class="tick">
+              <li>Si riunisce almeno quattro volte l'anno nei «vertici».</li>
+              <li>Non approva leggi: indica gli obiettivi politici.</li>
+              <li>Propone al Parlamento il candidato Presidente della Commissione.</li>
+            </ul>
+            <p class="meta">Capi di Stato o di governo dei 27 · Presidente stabile (2 anni e mezzo, rinnovabile una volta)</p>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="ist-4" data-label="Una curiosità">Una curiosità</button>
+            <div class="more" id="ist-4" hidden>
+              <p>Prima del Trattato di Lisbona (2009) non aveva un presidente stabile: la guida cambiava ogni sei mesi insieme alla presidenza di turno. Oggi un Presidente a tempo pieno prepara e coordina i lavori.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">⚖️</span>
+            <h4>Corte di giustizia dell'UE</h4>
+            <span class="tag">Garantisce il rispetto del diritto</span>
+            <p>Interpreta il diritto dell'UE e controlla che sia applicato allo stesso modo in tutti gli Stati.</p>
+            <ul class="tick">
+              <li>Risolve le controversie tra istituzioni UE e Stati membri.</li>
+              <li>Risponde ai giudici nazionali sull'interpretazione delle norme (rinvio pregiudiziale).</li>
+              <li>Può annullare atti dell'UE contrari ai Trattati.</li>
+            </ul>
+            <p class="meta">Lussemburgo · un giudice per Stato membro</p>
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="ist-5" data-label="Una curiosità">Una curiosità</button>
+            <div class="more" id="ist-5" hidden>
+              <p>L'istituzione comprende due organi: la Corte di giustizia e il Tribunale. Cittadini e imprese possono far valere davanti ai giudici del proprio Paese i diritti garantiti dal diritto dell'UE.</p>
+            </div>
+          </article>
+
+          <article class="card card-note">
+            <span class="card-icon" aria-hidden="true">🔎</span>
+            <h4>Attenzione ai nomi!</h4>
+            <ul class="tick">
+              <li><strong>Consiglio europeo:</strong> i leader dei 27 Paesi (istituzione UE).</li>
+              <li><strong>Consiglio dell'UE:</strong> i ministri, che fanno le leggi con il Parlamento (istituzione UE).</li>
+              <li><strong>Consiglio d'Europa:</strong> un'altra organizzazione, con più Stati e sede a Strasburgo, che non è un'istituzione UE.</li>
+            </ul>
+            <p>Esistono anche altri organi, come la Banca centrale europea (vedi sezione Economia) e la Corte dei conti europea, che controlla come vengono spesi i fondi.</p>
+          </article>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Come nasce una legge europea</h3>
+        <p>La «procedura legislativa ordinaria» è il percorso più comune. Usa i pulsanti per scorrere i passaggi.</p>
+
+        <div class="stepper" id="stepper">
+          <span class="step-count" id="stepCount" aria-live="polite">Passo 1 di 4</span>
+          <div class="progress" aria-hidden="true"><span id="stepBar"></span></div>
+
+          <div class="step">
+            <h4>1. La Commissione propone</h4>
+            <p>La Commissione europea scrive una proposta di legge. In alcuni casi l'idea parte dai cittadini: con l'<strong>iniziativa dei cittadini europei</strong> un milione di firme, raccolte in almeno sette Stati, invita la Commissione a valutare una proposta.</p>
+          </div>
+          <div class="step">
+            <h4>2. Parlamento e Consiglio esaminano</h4>
+            <p>Il Parlamento europeo (i rappresentanti dei cittadini) e il Consiglio dell'UE (i rappresentanti dei governi) studiano il testo. Ciascuno può chiedere modifiche, chiamate <em>emendamenti</em>.</p>
+          </div>
+          <div class="step">
+            <h4>3. Si cerca un accordo</h4>
+            <p>Le due istituzioni negoziano fino ad avere un testo condiviso. La legge è adottata solo se sia il Parlamento sia il Consiglio la approvano: nessuno dei due può decidere da solo.</p>
+          </div>
+          <div class="step">
+            <h4>4. Gli Stati applicano, la Corte vigila</h4>
+            <p>Un <strong>regolamento</strong> vale direttamente in tutti gli Stati. Una <strong>direttiva</strong> fissa gli obiettivi e ogni Paese li realizza con una propria legge (recepimento). La Commissione controlla l'applicazione e la Corte di giustizia può intervenire in caso di controversie.</p>
+          </div>
+
+          <div class="step-actions">
+            <button class="btn btn-blu" id="stepPrev" type="button">← Indietro</button>
+            <button class="btn btn-blu" id="stepNext" type="button">Avanti →</button>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:2.5rem">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🧑‍🎓</span>
+            <h4>E i cittadini?</h4>
+            <ul class="tick">
+              <li>Votano ogni cinque anni per eleggere il Parlamento europeo.</li>
+              <li>Possono lanciare un'iniziativa dei cittadini europei.</li>
+              <li>Possono presentare petizioni al Parlamento.</li>
+              <li>Possono rivolgersi al Mediatore europeo in caso di cattiva amministrazione.</li>
+            </ul>
+          </div>
+          <div class="card card-note">
+            <span class="card-icon" aria-hidden="true">💭</span>
+            <h4>Per riflettere: più UE o più Stati?</h4>
+            <p>Nel dibattito pubblico esistono posizioni diverse. Alcuni ritengono che servano decisioni più rapide e più integrazione in settori come energia, difesa o migrazione. Altri pensano che molte competenze debbano restare agli Stati, per essere più vicine ai cittadini e tutelare la sovranità nazionale.</p>
+            <p>Quali argomenti ti sembrano più solidi? Confronta più fonti e discutine in classe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BLOCCO HTML 5 – SEZIONE 3: ECONOMIA E MERCATO UNICO
+         Mercato unico, le quattro libertà (schede a linguette),
+         l'euro, la BCE e un confronto equilibrato di punti di vista.
+         ================================================================= -->
+    <section id="economia" class="block warm" aria-labelledby="titolo-economia">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Sezione 3</span>
+          <h2 id="titolo-economia">Economia: Mercato unico, euro e BCE</h2>
+          <p class="lead">Il Mercato unico è lo spazio in cui merci, servizi, persone e capitali circolano come all'interno di un solo Paese. Riguarda circa 450 milioni di persone e, con l'Islanda, il Liechtenstein e la Norvegia, si estende allo Spazio economico europeo.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🚚</span>
+            <h4>Unione doganale</h4>
+            <p>Nessun dazio sulle merci scambiate tra Stati UE e tariffe comuni verso i Paesi esterni.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">📏</span>
+            <h4>Regole comuni</h4>
+            <p>Standard condivisi su sicurezza, ambiente e tutela dei consumatori riducono gli ostacoli agli scambi.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🤺</span>
+            <h4>Concorrenza leale</h4>
+            <p>La Commissione vigila su cartelli, abusi di posizione dominante e aiuti di Stato che falsano il mercato.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Le quattro libertà di circolazione</h3>
+        <p>Seleziona una scheda per vedere cosa significa, un esempio e cosa c'è da sapere.</p>
+
+        <!-- Schede a linguette: JavaScript mostra un solo pannello alla volta -->
+        <div data-tabs>
+          <div class="tablist" role="tablist" aria-label="Le quattro libertà">
+            <button class="tab" role="tab" id="tab-persone" aria-selected="true" aria-controls="panel-persone" type="button">🧍 Persone</button>
+            <button class="tab" role="tab" id="tab-merci" aria-selected="false" aria-controls="panel-merci" tabindex="-1" type="button">📦 Merci</button>
+            <button class="tab" role="tab" id="tab-servizi" aria-selected="false" aria-controls="panel-servizi" tabindex="-1" type="button">🛎️ Servizi</button>
+            <button class="tab" role="tab" id="tab-capitali" aria-selected="false" aria-controls="panel-capitali" tabindex="-1" type="button">🏦 Capitali</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-persone" aria-labelledby="tab-persone">
+            <p><strong>Cosa significa:</strong> i cittadini UE possono spostarsi, studiare, lavorare e vivere in un altro Stato membro, con parità di trattamento rispetto ai cittadini di quel Paese.</p>
+            <p><strong>Esempio:</strong> una studentessa italiana frequenta un semestre Erasmus+ in Polonia; un ingegnere spagnolo lavora a Milano.</p>
+            <p><strong>Da sapere:</strong> lo spazio Schengen elimina i controlli sistematici alle frontiere interne (restano possibili controlli temporanei in situazioni eccezionali). Partecipano quasi tutti gli Stati UE e anche Paesi non UE come Norvegia, Islanda, Svizzera e Liechtenstein.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-merci" aria-labelledby="tab-merci" hidden>
+            <p><strong>Cosa significa:</strong> un prodotto legalmente venduto in uno Stato può circolare negli altri senza dazi e, di norma, senza nuovi controlli alla frontiera.</p>
+            <p><strong>Esempio:</strong> un'azienda italiana di pasta spedisce i propri prodotti in Svezia senza pagare dazi doganali.</p>
+            <p><strong>Da sapere:</strong> la marcatura CE indica che il fabbricante dichiara la conformità del prodotto ai requisiti di sicurezza dell'UE.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-servizi" aria-labelledby="tab-servizi" hidden>
+            <p><strong>Cosa significa:</strong> imprese e professionisti possono offrire servizi in altri Stati (turismo, trasporti, consulenze, informatica, banche), stabilendosi lì oppure operando temporaneamente.</p>
+            <p><strong>Esempio:</strong> uno studio di architettura francese lavora a un progetto in Italia.</p>
+            <p><strong>Da sapere:</strong> per molte professioni esistono regole sul riconoscimento di titoli e qualifiche. Dal 2017 chi viaggia nell'UE paga di norma la telefonia mobile come a casa propria (fine del «roaming», con alcune condizioni).</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-capitali" aria-labelledby="tab-capitali" hidden>
+            <p><strong>Cosa significa:</strong> denaro e investimenti possono muoversi liberamente: aprire un conto, investire in azioni, acquistare immobili o fondare imprese in un altro Stato.</p>
+            <p><strong>Esempio:</strong> un'impresa tedesca investe in una fabbrica in Slovacchia.</p>
+            <p><strong>Da sapere:</strong> nei Paesi dell'euro i bonifici seguono regole comuni (SEPA), quindi pagare in un altro Paese della zona euro è semplice e senza cambio.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">L'euro: una moneta per 21 Paesi</h3>
+        <div class="grid grid-wide">
+          <div class="card">
+            <ul class="tick">
+              <li>Usato da <strong>21 Stati membri</strong> (ultima adesione: Bulgaria, 1° gennaio 2026).</li>
+              <li>Le banconote sono uguali ovunque; le monete hanno una faccia comune e una faccia nazionale.</li>
+              <li>La Danimarca ha ottenuto una clausola di esclusione. Gli altri Stati non ancora nell'area euro si sono impegnati ad adottarlo quando rispetteranno i criteri, con tempi diversi.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>I criteri di convergenza (Maastricht)</h4>
+            <p>Per adottare l'euro un Paese deve dimostrare di avere conti e prezzi sotto controllo.</p>
+          </div>
+        </div>
+        <div class="chips" style="margin-top:1rem">
+          <div class="chip"><strong>Inflazione</strong>vicina a quella dei Paesi con i prezzi più stabili</div>
+          <div class="chip"><strong>Deficit pubblico</strong>non oltre il 3% del PIL</div>
+          <div class="chip"><strong>Debito pubblico</strong>non oltre il 60% del PIL, o in calo verso quel valore</div>
+          <div class="chip"><strong>Cambio</strong>stabile per almeno due anni (meccanismo ERM II)</div>
+          <div class="chip"><strong>Tassi a lungo termine</strong>vicini a quelli dei Paesi più stabili</div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">La Banca centrale europea (BCE)</h3>
+        <div class="grid grid-wide">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🏦</span>
+            <p>La BCE è la banca centrale dei Paesi dell'euro. Ha sede a Francoforte sul Meno (Germania) ed è stata istituita nel 1998.</p>
+            <ul class="tick">
+              <li>Obiettivo principale: la <strong>stabilità dei prezzi</strong>, con un'inflazione al 2% nel medio termine.</li>
+              <li>Decide i <strong>tassi d'interesse</strong> di riferimento per l'area euro.</li>
+              <li>Autorizza l'emissione delle banconote in euro.</li>
+              <li>Vigila sulle principali banche dell'area euro.</li>
+              <li>È <strong>indipendente</strong>: non riceve ordini da governi né da altre istituzioni.</li>
+            </ul>
+            <p class="meta">L'Eurosistema è formato dalla BCE e dalle banche centrali nazionali dei Paesi euro (per l'Italia, la Banca d'Italia). Le decisioni di politica monetaria sono prese dal Consiglio direttivo.</p>
+          </div>
+
+          <div class="card">
+            <h4>Come agiscono i tassi d'interesse</h4>
+            <p>Schema semplificato: nella realtà influiscono molti altri fattori.</p>
+            <div data-tabs>
+              <div class="tablist" role="tablist" aria-label="Effetti dei tassi">
+                <button class="tab" role="tab" id="tab-alti" aria-selected="true" aria-controls="panel-alti" type="button">Tassi più alti</button>
+                <button class="tab" role="tab" id="tab-bassi" aria-selected="false" aria-controls="panel-bassi" tabindex="-1" type="button">Tassi più bassi</button>
+              </div>
+              <div class="tabpanel" role="tabpanel" id="panel-alti" aria-labelledby="tab-alti">
+                <p>Chiedere un prestito costa di più: famiglie e imprese tendono a spendere e investire meno, la domanda rallenta e i prezzi crescono più lentamente. Lo svantaggio possibile: può frenare l'economia e l'occupazione.</p>
+              </div>
+              <div class="tabpanel" role="tabpanel" id="panel-bassi" aria-labelledby="tab-bassi" hidden>
+                <p>Il credito costa meno: aumentano consumi e investimenti, l'economia tende a crescere e l'inflazione a salire. Lo svantaggio possibile: se i tassi restano molto bassi a lungo, possono favorire un eccesso di indebitamento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Altri strumenti economici dell'UE</h3>
+        <div class="grid">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🗺️</span>
+            <h4>Politica di coesione</h4>
+            <p>Fondi per ridurre i divari tra regioni più e meno sviluppate.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🌾</span>
+            <h4>Politica agricola comune</h4>
+            <p>Sostegno agli agricoltori e alla sicurezza alimentare nell'Unione.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">🚀</span>
+            <h4>NextGenerationEU</h4>
+            <p>Piano straordinario di ripresa dopo la pandemia, con fondi per investimenti e riforme.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">Euro e Mercato unico: punti di vista a confronto</h3>
+        <div class="grid grid-wide">
+          <div class="card card-note">
+            <h4>Vantaggi spesso indicati</h4>
+            <ul class="tick">
+              <li>Niente costi di cambio e prezzi più facili da confrontare.</li>
+              <li>Più scelta per i consumatori e un mercato più ampio per le imprese.</li>
+              <li>Maggiore stabilità dei prezzi e trasparenza.</li>
+              <li>Maggior peso dell'UE nei negoziati commerciali mondiali.</li>
+            </ul>
+          </div>
+          <div class="card card-note">
+            <h4>Critiche e difficoltà spesso indicate</h4>
+            <ul class="tick">
+              <li>Chi usa l'euro non può più svalutare la propria moneta né decidere da solo i tassi.</li>
+              <li>Secondo alcuni, le regole di bilancio comuni limitano le scelte di spesa nazionali.</li>
+              <li>Gli effetti non sono uguali per tutti i settori e territori.</li>
+              <li>In alcuni Paesi il passaggio all'euro è stato associato dai cittadini a rincari.</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Economisti, partiti e cittadini valutano in modo diverso questi aspetti: consulta fonti diverse per farti un'idea tua.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       BLOCCO HTML 6 – PIÈ DI PAGINA (FOOTER)
+       Fonti istituzionali consigliate e crediti per font e grafica.
+       ================================================================= -->
+  <footer class="site-footer" id="fonti">
+    <div class="container">
+      <div class="grid grid-wide">
+        <div>
+          <h2>Fonti istituzionali</h2>
+          <p>Per approfondire e verificare i dati aggiornati consulta i siti ufficiali:</p>
+          <ul>
+            <li><a href="https://european-union.europa.eu" target="_blank" rel="noopener noreferrer">Sito ufficiale dell'Unione europea</a> (european-union.europa.eu)</li>
+            <li><a href="https://learning-corner.learning.europa.eu" target="_blank" rel="noopener noreferrer">Learning Corner</a>: materiali per scuole e studenti</li>
+            <li><a href="https://eur-lex.europa.eu" target="_blank" rel="noopener noreferrer">EUR-Lex</a>: trattati e leggi europee</li>
+            <li><a href="https://www.europarl.europa.eu" target="_blank" rel="noopener noreferrer">Parlamento europeo</a></li>
+            <li><a href="https://commission.europa.eu" target="_blank" rel="noopener noreferrer">Commissione europea</a></li>
+            <li><a href="https://www.consilium.europa.eu" target="_blank" rel="noopener noreferrer">Consiglio dell'UE e Consiglio europeo</a></li>
+            <li><a href="https://curia.europa.eu" target="_blank" rel="noopener noreferrer">Corte di giustizia dell'UE</a></li>
+            <li><a href="https://www.ecb.europa.eu" target="_blank" rel="noopener noreferrer">Banca centrale europea</a></li>
+            <li><a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener noreferrer">Eurostat</a>: statistiche europee</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Crediti</h2>
+          <h3>Grafica e icone</h3>
+          <p>Le icone sono emoji Unicode del dispositivo. L'anello di stelle, la linea del tempo e i grafici sono disegnati solo con HTML e CSS; l'anello è un elemento decorativo ispirato ai simboli europei, non una riproduzione ufficiale.</p>
+          <h3>Caratteri tipografici</h3>
+          <p>Merriweather e Source Sans 3, da <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a> (licenza SIL Open Font License).</p>
+          <h3>Nota</h3>
+          <p>Sito realizzato a scopo didattico. Non è un sito ufficiale dell'Unione europea e non raccoglie né contiene dati personali.</p>
+        </div>
+      </div>
+      <p class="small">Le informazioni possono cambiare nel tempo: per dati aggiornati fai sempre riferimento alle fonti ufficiali. · <a href="#top">Torna su ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    /* =================================================================
+       BLOCCO JAVASCRIPT 1 – SCHEDE APRIBILI (timeline e istituzioni)
+       Ogni pulsante con aria-controls="id" apre o chiude il riquadro
+       con quell'id. Aggiorna anche aria-expanded (utile per screen reader).
+       ================================================================= */
+    (function () {
+      'use strict';
+
+      // Apre (aperta = true) o chiude (aperta = false) una scheda
+      function impostaScheda(bottone, aperta) {
+        var pannello = document.getElementById(bottone.getAttribute('aria-controls'));
+        if (!pannello) { return; }
+        bottone.setAttribute('aria-expanded', String(aperta));
+        pannello.hidden = !aperta;
+        bottone.textContent = aperta ? 'Chiudi' : bottone.dataset.label;
+      }
+
+      var bottoniScheda = document.querySelectorAll('.toggle[aria-controls]');
+      bottoniScheda.forEach(function (bottone) {
+        bottone.dataset.label = bottone.dataset.label || bottone.textContent.trim(); // ricorda il testo originale
+        bottone.addEventListener('click', function () {
+          var eAperta = bottone.getAttribute('aria-expanded') === 'true';
+          impostaScheda(bottone, !eAperta);
+        });
+      });
+
+      // Pulsanti "Apri tutte" / "Chiudi tutte" per la linea del tempo
+      var bottoniTimeline = document.querySelectorAll('#timeline .toggle');
+      document.getElementById('apriTutto').addEventListener('click', function () {
+        bottoniTimeline.forEach(function (b) { impostaScheda(b, true); });
+      });
+      document.getElementById('chiudiTutto').addEventListener('click', function () {
+        bottoniTimeline.forEach(function (b) { impostaScheda(b, false); });
+      });
+
+      /* =================================================================
+         BLOCCO JAVASCRIPT 2 – SCHEDE A LINGUETTE (TAB)
+         Funziona per ogni gruppo con l'attributo data-tabs: mostra un solo
+         pannello alla volta. Con le frecce ← → si passa da una linguetta
+         all'altra anche da tastiera.
+         ================================================================= */
+      document.querySelectorAll('[data-tabs]').forEach(function (gruppo) {
+        var linguette = Array.prototype.slice.call(gruppo.querySelectorAll('[role="tab"]'));
+
+        function seleziona(linguetta, daTastiera) {
+          linguette.forEach(function (l) {
+            var attiva = (l === linguetta);
+            l.setAttribute('aria-selected', String(attiva));
+            l.tabIndex = attiva ? 0 : -1;
+            document.getElementById(l.getAttribute('aria-controls')).hidden = !attiva;
+          });
+          if (daTastiera) { linguetta.focus(); }
+        }
+
+        linguette.forEach(function (linguetta, i) {
+          linguetta.addEventListener('click', function () { seleziona(linguetta, false); });
+          linguetta.addEventListener('keydown', function (evento) {
+            var prossima = null;
+            if (evento.key === 'ArrowRight') { prossima = (i + 1) % linguette.length; }
+            if (evento.key === 'ArrowLeft')  { prossima = (i - 1 + linguette.length) % linguette.length; }
+            if (prossima !== null) { evento.preventDefault(); seleziona(linguette[prossima], true); }
+          });
+        });
+      });
+
+      /* =================================================================
+         BLOCCO JAVASCRIPT 3 – PROCEDURA GUIDATA "COME NASCE UNA LEGGE"
+         Mostra un passo alla volta, aggiorna il contatore ("Passo 2 di 4")
+         e la barra di avanzamento; disattiva i pulsanti ai due estremi.
+         ================================================================= */
+      var contenitore = document.getElementById('stepper');
+      if (contenitore) {
+        var passi = Array.prototype.slice.call(contenitore.querySelectorAll('.step'));
+        var indietro = document.getElementById('stepPrev');
+        var avanti = document.getElementById('stepNext');
+        var contatore = document.getElementById('stepCount');
+        var barra = document.getElementById('stepBar');
+        var corrente = 0;
+
+        function mostraPasso(numero) {
+          corrente = numero;
+          passi.forEach(function (passo, i) { passo.hidden = (i !== numero); });
+          contatore.textContent = 'Passo ' + (numero + 1) + ' di ' + passi.length;
+          barra.style.width = ((numero + 1) / passi.length * 100) + '%';
+          indietro.disabled = (numero === 0);
+          avanti.disabled = (numero === passi.length - 1);
+        }
+
+        indietro.addEventListener('click', function () { if (corrente > 0) { mostraPasso(corrente - 1); } });
+        avanti.addEventListener('click', function () { if (corrente < passi.length - 1) { mostraPasso(corrente + 1); } });
+        mostraPasso(0);
+      }
+
+
+      /* =================================================================
+         BLOCCO JAVASCRIPT 4 – CARTINA INTERATTIVA DEI PAESI
+         Le caselle della cartina vengono create qui a partire dall'elenco
+         PAESI: posizione (riga/colonna della griglia schematica), ondata
+         di adesione (colore), euro e Schengen. Cliccando su una casella
+         (o scegliendo dall'elenco) si riempie la scheda laterale con
+         anno di adesione, capitale, moneta, Schengen e una curiosità.
+         ================================================================= */
+      var PAESI = [
+        // ---- Stati fondatori (1957) ----
+        { codice:"IT", nome:"Italia", riga:6, col:4, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Roma", curiosita:"La lira è stata sostituita dall'euro il 1° gennaio 2002." },
+        { codice:"DE", nome:"Germania", riga:3, col:4, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Berlino", curiosita:"È il Paese più popoloso dell'Unione europea." },
+        { codice:"FR", nome:"Francia", riga:4, col:3, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Parigi", curiosita:"Strasburgo, in Francia, è la sede ufficiale del Parlamento europeo." },
+        { codice:"NL", nome:"Paesi Bassi", riga:3, col:2, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Amsterdam", curiosita:"Ospita Europol, l'agenzia di polizia dell'Unione europea." },
+        { codice:"BE", nome:"Belgio", riga:3, col:3, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Bruxelles", curiosita:"Bruxelles è sede della Commissione e del Consiglio: per questo è detta la \"capitale dell'Europa\"." },
+        { codice:"LU", nome:"Lussemburgo", riga:4, col:4, onda:"1957", euro:"si", schengen:"si", adesione:"1957 (Stato fondatore, Trattati di Roma)", capitale:"Lussemburgo", curiosita:"Ospita la Corte di giustizia dell'UE e la segreteria del Parlamento europeo." },
+        // ---- Allargamenti 1973–1986 ----
+        { codice:"IE", nome:"Irlanda", riga:2, col:1, onda:"1973", euro:"si", schengen:"no", schTxt:"No (ha scelto di restare fuori)", adesione:"1° gennaio 1973", capitale:"Dublino", curiosita:"È nell'area euro ma non fa parte dello spazio Schengen." },
+        { codice:"DK", nome:"Danimarca", riga:2, col:4, onda:"1973", euro:"no", euroTxt:"No (clausola di esclusione)", schengen:"si", adesione:"1° gennaio 1973", capitale:"Copenaghen", curiosita:"Grazie a una clausola speciale può restare fuori dall'euro anche rispettandone i criteri." },
+        { codice:"GR", nome:"Grecia", riga:7, col:7, onda:"1973", euro:"si", schengen:"si", adesione:"1° gennaio 1981", capitale:"Atene", curiosita:"È entrata nell'area euro nel 2001, due anni dopo la nascita della moneta unica." },
+        { codice:"PT", nome:"Portogallo", riga:4, col:1, onda:"1973", euro:"si", schengen:"si", adesione:"1° gennaio 1986", capitale:"Lisbona", curiosita:"È entrato nell'UE insieme alla Spagna con l'allargamento del 1986." },
+        { codice:"ES", nome:"Spagna", riga:4, col:2, onda:"1973", euro:"si", schengen:"si", adesione:"1° gennaio 1986", capitale:"Madrid", curiosita:"È il quarto Stato dell'Unione per numero di abitanti." },
+        // ---- Allargamento del 1995 ----
+        { codice:"SE", nome:"Svezia", riga:1, col:5, onda:"1995", euro:"no", euroTxt:"No (obiettivo futuro)", schengen:"si", adesione:"1° gennaio 1995", capitale:"Stoccolma", curiosita:"Si è impegnata a adottare l'euro quando ne rispetterà tutti i criteri di convergenza." },
+        { codice:"FI", nome:"Finlandia", riga:1, col:6, onda:"1995", euro:"si", schengen:"si", adesione:"1° gennaio 1995", capitale:"Helsinki", curiosita:"È stata tra i primi Paesi a usare l'euro, fin dal 1999." },
+        { codice:"AT", nome:"Austria", riga:5, col:4, onda:"1995", euro:"si", schengen:"si", adesione:"1° gennaio 1995", capitale:"Vienna", curiosita:"È entrata nel 1995 insieme a Svezia e Finlandia, subito dopo la fine della Guerra fredda." },
+        // ---- Grande allargamento del 2004 ----
+        { codice:"EE", nome:"Estonia", riga:2, col:6, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"Tallinn", curiosita:"È nell'area euro dal 2011." },
+        { codice:"LV", nome:"Lettonia", riga:2, col:7, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"Riga", curiosita:"È nell'area euro dal 2014." },
+        { codice:"LT", nome:"Lituania", riga:3, col:7, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"Vilnius", curiosita:"È nell'area euro dal 2015." },
+        { codice:"PL", nome:"Polonia", riga:3, col:5, onda:"2004", euro:"no", euroTxt:"No (obiettivo futuro)", schengen:"si", adesione:"1° maggio 2004", capitale:"Varsavia", curiosita:"È il sesto Stato dell'Unione per numero di abitanti." },
+        { codice:"CZ", nome:"Repubblica Ceca (Cechia)", riga:4, col:5, onda:"2004", euro:"no", euroTxt:"No (obiettivo futuro)", schengen:"si", adesione:"1° maggio 2004", capitale:"Praga", curiosita:"Fino al 1993 formava un unico Stato con la Slovacchia: la Cecoslovacchia." },
+        { codice:"SK", nome:"Slovacchia", riga:4, col:6, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"Bratislava", curiosita:"Separatasi dalla Repubblica Ceca nel 1993, è nell'area euro dal 2009." },
+        { codice:"HU", nome:"Ungheria", riga:4, col:7, onda:"2004", euro:"no", euroTxt:"No (obiettivo futuro)", schengen:"si", adesione:"1° maggio 2004", capitale:"Budapest", curiosita:"La lingua ungherese non è indoeuropea: appartiene al gruppo ugrofinnico." },
+        { codice:"SI", nome:"Slovenia", riga:5, col:5, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"Lubiana", curiosita:"Primo Paese dell'allargamento del 2004 a entrare nell'area euro (2007)." },
+        { codice:"CY", nome:"Cipro", riga:8, col:7, onda:"2004", euro:"si", schengen:"no", schTxt:"No (non ancora applicato)", adesione:"1° maggio 2004", capitale:"Nicosia", curiosita:"Nicosia è l'unica capitale europea ancora divisa in due." },
+        { codice:"MT", nome:"Malta", riga:8, col:4, onda:"2004", euro:"si", schengen:"si", adesione:"1° maggio 2004", capitale:"La Valletta", curiosita:"È lo Stato membro più piccolo: un arcipelago nel Mediterraneo." },
+        // ---- Allargamenti 2007–2013 ----
+        { codice:"BG", nome:"Bulgaria", riga:6, col:7, onda:"2007", euro:"si", schengen:"si", adesione:"1° gennaio 2007", capitale:"Sofia", curiosita:"Dal 1° gennaio 2026 usa l'euro: è l'ingresso più recente nella zona euro." },
+        { codice:"RO", nome:"Romania", riga:5, col:7, onda:"2007", euro:"no", euroTxt:"No (obiettivo futuro)", schengen:"si", adesione:"1° gennaio 2007", capitale:"Bucarest", curiosita:"Ha completato l'ingresso nello spazio Schengen il 1° gennaio 2025." },
+        { codice:"HR", nome:"Croazia", riga:5, col:6, onda:"2007", euro:"si", schengen:"si", adesione:"1° luglio 2013", capitale:"Zagabria", curiosita:"È l'ultimo Stato entrato nell'UE (2013); dall'1° gennaio 2023 sono nell'euro e in Schengen." },
+        // ---- Paesi non membri ----
+        { codice:"UK", nome:"Regno Unito", riga:2, col:2, onda:"fuori", euro:"no", euroTxt:"No", schengen:"no", stato:"Ex membro UE", adesione:"Membro dal 1973 al 31 gennaio 2020 (Brexit)", capitale:"Londra", curiosita:"È il primo e finora unico Stato uscito dall'Unione europea." },
+        { codice:"IS", nome:"Islanda", riga:1, col:2, onda:"fuori", euro:"no", euroTxt:"No (corona islandese)", schengen:"si", schTxt:"Sì (associazione)", stato:"Non UE (Spazio economico europeo)", adesione:"Non membro dell'UE: fa parte dello Spazio economico europeo", capitale:"Reykjavík", curiosita:"Pur non essendo nell'UE, applica Schengen e partecipa al Mercato unico tramite lo SEE." },
+        { codice:"NO", nome:"Norvegia", riga:1, col:4, onda:"fuori", euro:"no", euroTxt:"No (corona norvegese)", schengen:"si", schTxt:"Sì (associazione)", stato:"Non UE (Spazio economico europeo)", adesione:"Non membro dell'UE: fa parte dello Spazio economico europeo", capitale:"Oslo", curiosita:"Ha fatto domanda di adesione due volte, ma i referendum hanno detto no: resta fuori con lo status SEE." },
+        { codice:"CH", nome:"Svizzera", riga:5, col:3, onda:"fuori", euro:"no", euroTxt:"No (franco svizzero)", schengen:"si", schTxt:"Sì (associazione dal 2008)", stato:"Non UE", adesione:"Non membro dell'UE", capitale:"Berna", curiosita:"È circondata da Stati UE ma ha scelto di restare fuori, pur aderendo a Schengen." },
+        { codice:"RS", nome:"Serbia", riga:6, col:5, onda:"fuori", euro:"no", schengen:"no", stato:"Non UE (candidato)", adesione:"Non membro dell'UE: Paese candidato", capitale:"Belgrado", curiosita:"Ha ottenuto lo status di Paese candidato nel 2012." },
+        { codice:"BA", nome:"Bosnia ed Erzegovina", riga:6, col:6, onda:"fuori", euro:"no", schengen:"no", stato:"Non UE (candidata)", adesione:"Non membro dell'UE: Paese candidato dal 2022", capitale:"Sarajevo", curiosita:"Ha ottenuto lo status di Paese candidato nel dicembre 2022." },
+        { codice:"AL", nome:"Albania", riga:7, col:6, onda:"fuori", euro:"no", schengen:"no", stato:"Non UE (candidata)", adesione:"Non membro dell'UE: Paese candidato", capitale:"Tirana", curiosita:"Candidata dal 2014, ha avviato i negoziati di adesione nel 2022." }
+      ];
+
+      var grigliaMappa = document.getElementById('mapGrid');
+      var menuPaese = document.getElementById('mapSelect');
+      var pannelloMappa = document.getElementById('mapPanel');
+      var tiles = {};
+
+      function testoEuro(p) {
+        if (p.euro === 'si') { return 'Euro'; }
+        return p.euroTxt || 'Moneta nazionale (non ancora euro)';
+      }
+      function testoSchengen(p) {
+        if (p.schengen === 'si') { return 'Sì'; }
+        return p.schTxt || 'No';
+      }
+
+      function mostraPaese(p) {
+        document.getElementById('mapVuoto').hidden = true;
+        document.getElementById('mapScheda').hidden = false;
+        document.getElementById('mpNome').textContent = p.nome;
+        document.getElementById('mpStato').textContent = p.stato || (p.onda === '1957' ? 'Membro UE · fondatore' : 'Membro UE');
+        document.getElementById('mpAdesione').textContent = p.adesione;
+        document.getElementById('mpCapitale').textContent = p.capitale;
+        document.getElementById('mpEuro').textContent = testoEuro(p);
+        document.getElementById('mpSchengen').textContent = testoSchengen(p);
+        document.getElementById('mpCuriosita').textContent = p.curiosita;
+        Object.keys(tiles).forEach(function (codice) { tiles[codice].setAttribute('aria-pressed', 'false'); });
+        tiles[p.codice].setAttribute('aria-pressed', 'true');
+        menuPaese.value = p.codice;
+        // Su schermi piccoli la scheda sta sotto la cartina: la porta in vista
+        if (window.matchMedia('(max-width: 899px)').matches) { pannelloMappa.focus(); }
+      }
+
+      PAESI.forEach(function (p) {
+        var tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'tile';
+        tile.setAttribute('data-onda', p.onda);
+        tile.setAttribute('data-euro', p.euro);
+        tile.setAttribute('data-schengen', p.schengen);
+        tile.setAttribute('aria-pressed', 'false');
+        tile.setAttribute('aria-label', p.nome);
+        tile.setAttribute('title', p.nome);
+        tile.style.gridRowStart = p.riga;
+        tile.style.gridColumnStart = p.col;
+        var sigla = document.createElement('span'); sigla.textContent = p.codice;
+        var nome = document.createElement('span'); nome.className = 'nm'; nome.textContent = p.nome;
+        tile.appendChild(sigla); tile.appendChild(nome);
+        tile.addEventListener('click', function () { mostraPaese(p); });
+        grigliaMappa.appendChild(tile);
+        tiles[p.codice] = tile;
+
+        var opzione = document.createElement('option');
+        opzione.value = p.codice;
+        var ETICHETTE_NON_UE = { UK:'ex membro UE', IS:'SEE', NO:'SEE', CH:'non UE', RS:'candidato', BA:'candidata', AL:'candidata' };
+        opzione.textContent = p.nome + (ETICHETTE_NON_UE[p.codice] ? ' (' + ETICHETTE_NON_UE[p.codice] + ')' : '');
+        menuPaese.appendChild(opzione);
+      });
+
+      menuPaese.addEventListener('change', function () {
+        var trovato = PAESI.filter(function (p) { return p.codice === menuPaese.value; })[0];
+        if (trovato) { mostraPaese(trovato); }
+      });
+
+      // Pulsanti che cambiano cosa mostrano i colori della cartina (e la legenda)
+      var bottoniVista = document.querySelectorAll('.map-controls [data-vista]');
+      var legende = document.querySelectorAll('.legend');
+      bottoniVista.forEach(function (bottone) {
+        bottone.addEventListener('click', function () {
+          var vista = bottone.getAttribute('data-vista');
+          grigliaMappa.setAttribute('data-vista', vista);
+          bottoniVista.forEach(function (b) { b.setAttribute('aria-pressed', String(b === bottone)); });
+          legende.forEach(function (legenda) { legenda.hidden = (legenda.getAttribute('data-legenda') !== vista); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
